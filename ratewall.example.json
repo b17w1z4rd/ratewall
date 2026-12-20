@@ -1,0 +1,11 @@
+{
+  "listen": "127.0.0.1:8000",
+  "backends": ["http://127.0.0.1:9001", "http://127.0.0.1:9002", "http://127.0.0.1:9003"],
+  "strategy": "least_conn",
+  "rate_limit": {"algorithm": "token_bucket", "rate": 10, "burst": 20, "key_header": "X-API-Key"},
+  "health_check": {"path": "/healthz", "interval": "2s", "timeout": "500ms", "rise": 2, "fall": 2},
+  "breaker": {"threshold": 5, "cooldown": "10s"},
+  "max_retries": 2,
+  "trust_x_forwarded_for": false,
+  "upstream_timeout": "30s"
+}
